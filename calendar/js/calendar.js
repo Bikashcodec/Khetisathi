@@ -487,4 +487,16 @@
     $("hpNextMonth").addEventListener("click", function () { monthIdx = (monthIdx + 1) % 12; renderAll(); });
 
     renderAll();
+
+    // Whole-year plan for the selected region (used by js/plan.js)
+    window.ksYearPlan = function () {
+        var ne = document.documentElement.lang === "ne";
+        function t(s) { return ne && NE[s] ? NE[s] : s; }
+        var now = new Date();
+        return region().months.map(function (m, i) {
+            var d = new Date(now.getFullYear(), 3 + i, 15);  // Nepali months start around the 15th
+            while (d < new Date(now.getFullYear(), now.getMonth() - 1, 15)) d.setFullYear(d.getFullYear() + 1);
+            return { date: d, title: t(MONTHS[i].name) + ": " + t(m.focus), note: t(m.note) };
+        }).sort(function (a, b) { return a.date - b.date; });
+    };
 })();

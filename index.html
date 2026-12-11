@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/i18n-ne.js" defer></script>
     <script src="js/i18n.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e7d32"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="js/pwa.js" defer></script>
+<script src="js/weather.js" defer></script>
 </head>
 <body>
     <header>
@@ -17,7 +20,7 @@
             <h2>KHETISATHI</h2>
         </a>
         <nav>
-            <a href="index.html">Home</a>
+            <a href="index.html">Home</a>   
 
             <div class="dropdown">
                 <a href="about.html">About Us ▾</a>
@@ -71,6 +74,7 @@
     <div class="carousel-dots"></div>
 </section>
    <main class="home-main">
+<div id="ksWeather" class="ks-box"></div>
 
     <!-- 1. Search by crop -->
     <section class="home-search">

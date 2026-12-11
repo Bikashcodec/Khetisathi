@@ -1455,3 +1455,28 @@ body.has-bg::after{                  /* KhetiSathi logo watermark */
 @media (max-width:600px){
     body.has-bg::after{ width:62vw; right:-8vw; bottom:3vh; opacity:.13; }
 }
+
+/* Weather, calculator, plan buttons, install, print sheet */
+.ks-box{max-width:1128px;margin:20px auto;padding:16px;background:#fff;color:#1f2937;border:1px solid #c8e6c9;border-radius:8px;box-sizing:border-box}
+.ks-box h2{margin:0 0 10px;color:#2e7d32}
+.ks-row{display:flex;flex-wrap:wrap;gap:12px}
+.ks-row label{display:flex;flex-direction:column;flex:1 1 160px;gap:4px}
+.ks-box select,.ks-box input{padding:9px;font:inherit;max-width:100%}
+.ks-box button,.ks-install{padding:10px 14px;margin:4px 0;background:#2e7d32;color:#fff;border:0;border-radius:6px;cursor:pointer;font:inherit}
+.ks-box table,#ksSheet table{width:100%;border-collapse:collapse;margin-top:12px}
+.ks-box td,#ksSheet td{border-bottom:1px solid #ddd;padding:6px;vertical-align:top;text-align:left}
+#ksSheet{display:none}
+@media print{
+  body:has(#ksSheet)>*:not(#ksSheet){display:none!important}
+  body:has(#ksSheet){background:#fff!important}
+  body:has(#ksSheet)::before,body:has(#ksSheet)::after{display:none!important}
+  #ksSheet{display:block;font-size:10.5pt;color:#000}
+  @page{size:A4;margin:12mm}
+}
+
+/* Weather tips: picture on the right, text on its matching blue */
+#ksWeather{background:#00579b url('../images/weather_image.png') right center/auto 100% no-repeat;color:#fff;border:0;min-height:230px;padding:20px 440px 20px 20px}
+#ksWeather h2,#ksWeather a{color:#fff}
+@media (max-width:900px){
+  #ksWeather{background-position:center top;background-size:min(100%,360px) auto;padding:calc(min(100vw - 32px,360px) * .57) 16px 16px}
+}
