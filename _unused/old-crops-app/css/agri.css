@@ -1,0 +1,126 @@
+/* ------------------------------------------------------------
+   Crop pages (crops.html, crop-list.html, crop-detail.html,
+   problem-detail.html).
+   Everything is scoped under .agri so it never changes your
+   header, footer or the other pages. Colors are at the top,
+   change them there.
+------------------------------------------------------------ */
+.agri{
+    --g:#015B46;        /* main green (same as your header text) */
+    --gl:#CAFFD6;       /* light green (same as your header) */
+    --soft:#E6F7EC;
+    --ink:#1B2A1F;
+    --mut:#566358;
+    --line:#D4E6DA;
+    --amber:#E8A93B;
+}
+
+main.agri{
+    background:#F3FFF6;
+    color:var(--ink);
+    line-height:1.5;
+    padding:0 0 48px;
+    min-height:60vh;
+    display:flow-root; /* stops the first element's top margin from leaking out as a white strip */
+}
+
+.agri *{box-sizing:border-box}
+.agri a{color:var(--g)}
+.agri .wrap{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+
+/* Headings */
+.agri h1{font-size:40px;margin:32px 0 8px;line-height:1.15}
+.agri h1 small{font-size:24px;color:var(--mut);font-weight:400}
+.agri h2{font-size:26px;margin:40px 0 16px}
+.agri h3{margin:0 0 8px;font-size:19px}
+.agri .lead{color:var(--mut);margin:0 0 24px;font-size:17px}
+.agri .mut{color:var(--mut)}
+
+/* Cards and grid */
+.agri .card{background:#fff;border:1px solid var(--line);border-radius:12px}
+.agri .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+
+/* Hero (top of crops.html) */
+.agri .hero{
+    margin-top:32px;
+    border-radius:16px;
+    padding:64px 40px 120px;
+    background:var(--gl) url(../images/hero.svg) center bottom/cover no-repeat;
+}
+.agri .hero h1{margin:0 0 12px;font-size:48px;max-width:720px}
+.agri .hero p{max-width:600px;font-size:18px;color:#33423A;margin:0 0 24px}
+
+/* Search bar */
+.agri .sbar{display:flex;gap:12px;max-width:620px;flex-wrap:wrap}
+.agri .sbar input{flex:1 1 280px;cursor:pointer}
+.agri input,.agri select{
+    padding:12px 14px;
+    font-size:15px;
+    border:1px solid #B9D3C0;
+    border-radius:8px;
+    background:#fff;
+    font-family:inherit;
+}
+.agri .btn{
+    background:var(--amber);
+    color:var(--ink);
+    border:0;
+    border-radius:8px;
+    padding:12px 22px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+}
+.agri .btn:hover{filter:brightness(1.05)}
+
+/* Quick crop chips */
+.agri .chips{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.agri .chips a{padding:8px 14px;background:#fff;border-radius:20px;font-size:14px;text-decoration:none}
+.agri .chips a:hover{background:var(--soft)}
+
+/* Tiles */
+.agri .tiles{margin:32px 0 0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.agri .tile{padding:20px;text-decoration:none;color:inherit;display:block}
+.agri .tile b{font-size:18px;display:block}
+.agri .tile span{color:var(--mut);font-size:14px}
+.agri .tile:hover,.agri .crop:hover{border-color:var(--g)}
+
+/* Crop cards */
+.agri .crop{display:block;text-decoration:none;color:inherit;overflow:hidden}
+.agri .crop img{width:100%;height:150px;object-fit:cover;display:block}
+.agri .cb{padding:14px 16px}
+.agri .cb b{display:block;font-size:18px}
+.agri .cb span{color:var(--mut);font-size:14px}
+
+/* Filters (crop-list.html) */
+.agri .filters{padding:16px;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.agri .filters input{flex:2 1 240px}
+.agri .filters select{flex:1 1 160px}
+
+/* Detail pages */
+.agri .crumbs{margin:24px 0 0;font-size:14px;color:var(--mut)}
+.agri .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.agri .tag{padding:6px 12px;background:var(--gl);border-radius:16px;font-size:13px}
+.agri .tag.y{background:#F6E2B8}
+.agri .layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.agri .main{flex:2 1 520px;display:flex;flex-direction:column;gap:24px}
+.agri .side{flex:1 1 280px;display:flex;flex-direction:column;gap:24px}
+.agri .main .card,.agri .side .card{padding:24px}
+.agri .main h2,.agri .side h2{margin:0 0 12px;font-size:22px}
+.agri .main p,.agri .side p{margin:0 0 8px}
+.agri .hero-img{width:100%;max-height:340px;object-fit:cover;border-radius:12px}
+.agri .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #E1F0E5;font-size:15px}
+.agri .row span{color:var(--mut)}
+.agri .row b{text-align:right}
+.agri .help{background:var(--soft)}
+.agri .warn{background:#FFF4DB;border:1px solid #F0D48A;border-radius:12px;padding:16px}
+
+/* Small screens */
+@media (max-width:600px){
+    .agri .hero{padding:40px 20px 90px}
+    .agri .hero h1{font-size:34px}
+    .agri h1{font-size:32px}
+    .agri .row{flex-direction:column;gap:2px}
+    .agri .row b{text-align:left}
+}
